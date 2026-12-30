@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Savepoint</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+</head>
+<body>
+    <div class="shell">
+        <header>
+            <div class="brand">
+                <h1 class="logo" aria-label="savepoint"><svg class="pad" viewBox="0 0 40 26" width="38" height="25" aria-hidden="true"><rect x="1" y="1" width="38" height="24" rx="12" fill="#f0b95a"/><path d="M9 11h4V7h4v4h4v4h-4v4h-4v-4H9z" fill="#131316"/><circle cx="29" cy="10" r="2.6" fill="#d9344a"/><circle cx="33" cy="15" r="2.6" fill="#2b7fff"/></svg><span class="word" aria-hidden="true"><span style="--i:0">s</span><span style="--i:1">a</span><span style="--i:2">v</span><span style="--i:3">e</span><span style="--i:4">p</span><span style="--i:5">o</span><span style="--i:6">i</span><span style="--i:7">n</span><span style="--i:8">t</span></span></h1>
+                <div class="muted" id="stats"></div>
+            </div>
+            <input id="search" type="search" placeholder="Search your library" aria-label="Search your library">
+            <button class="btn primary" id="add">+ Add a game</button>
+        </header>
+        <nav id="tabs"></nav>
+        <div class="toolbar">
+            <span class="muted" id="count"></span>
+            <select id="sort" aria-label="Sort">
+                <option value="added">Recently added</option>
+                <option value="title" selected>Title A–Z</option>
+                <option value="release">Release year</option>
+            </select>
+            <select id="platformFilter" aria-label="Platform">
+                <option value="all">All platforms</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo</option><option>Mobile</option><option>Other</option>
+            </select>
+            <button class="btn" data-view="grid">Grid</button>
+            <button class="btn" data-view="list">List</button>
+            <button class="btn" data-view="details">Details</button>
+        </div>
+        <main id="library"></main>
+        <div class="actions">
+            <button class="btn" id="export">Export backup</button>
+            <button class="btn" id="import">Import backup</button>
+            <input type="file" id="importFile" accept=".json" hidden>
+        </div>
+        <footer class="muted" id="toast">Your games are saved in this browser.</footer>
+    </div>
+    <dialog id="dialog">
+        <form id="form" novalidate>
+            <h2 id="formTitle">Add a game</h2>
+            <input type="hidden" id="gameId">
+            <div class="fields">
+                <label>Game title<input id="title" required></label>
+                <label>Status<select id="status"><option>Want to Play</option><option>Playing</option><option>On Hold</option><option>Completed</option><option>Dropped</option></select></label>
+                <label>Release date or year<input id="release" ></label>
+                <label>First released on<input id="first" placeholder="PS2"></label>
+                <label>Platform group<select id="platform"><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo</option><option>Mobile</option><option>Other</option></select></label>
+                <label>Developer<input id="developer" ></label>
+                <label>Genre<input id="genre" ></label>
+                <label>Cover image URL<input id="cover" type="url"></label>
+                <label>Hours played<input id="hours" type="number" min="0" step="any"></label>
+                <label>Rating out of 10<input id="rating" type="number" min="0" max="10" step="any"></label>
+                <label class="full">About<textarea id="description" rows="3"></textarea></label>
+                <label class="full">Versions and ports<textarea id="ports" rows="3"></textarea></label>
+                <label class="full">Your notes<textarea id="notes" rows="3"></textarea></label>
+            </div>
+            <div class="actions">
+                <button class="btn primary" type="submit">Save game</button>
+                <button class="btn" type="button" id="cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="script.js"></script>
+</body>
+</html>

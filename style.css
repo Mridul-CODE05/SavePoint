@@ -1,0 +1,131 @@
+:root { color-scheme: dark; --bg: #131316; --panel: #1c1c21; --line: #34343b; --text: #f2f1ee; --muted: #a5a4ad; --accent: #f0b95a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 Inter, system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+.shell { max-width: 1200px; margin: auto; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+header, nav, .toolbar, .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.brand, #count { margin-right: auto; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.btn, input, select, textarea { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 8px 14px; }
+.btn { cursor: pointer; }
+.btn.active { background: var(--text); color: var(--bg); }
+.btn.primary { background: var(--accent); color: #1b1406; font-weight: 600; }
+.danger { color: #ff9b9b; }
+.grow { flex: 1; }
+
+.art { position: relative; width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; background: linear-gradient(160deg, #3a3550, var(--panel)); }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; }
+.card { display: flex; flex-direction: column; gap: 8px; }
+.frame { position: relative; aspect-ratio: 2 / 3; border-radius: 12px 12px 0 0; overflow: hidden; }
+.fade { position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, var(--bg)); }
+.star { position: absolute; top: 8px; left: 8px; }
+.badge { position: absolute; top: 8px; right: 8px; max-width: 60%; padding: 5px 8px; border-radius: 8px; background: #131316dd; text-align: right; font-size: 11px; font-weight: 600; }
+.badge small { display: block; color: var(--muted); font-weight: 400; }
+.card h3 { position: relative; margin-top: -52px; min-height: 48px; display: flex; align-items: flex-end; font-size: 19px; line-height: 1.2; text-shadow: 0 2px 8px #000; }
+
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 10px; border-radius: 12px; background: var(--panel); }
+.row h3 { flex: 1; min-width: 160px; font-size: 16px; }
+.thumb { width: 48px; height: 72px; font-size: 0; border-radius: 6px; overflow: hidden; }
+
+.details { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.big { flex: 0 1 320px; min-width: 240px; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; }
+.info { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.info h2 { font-size: 34px; line-height: 1.2; }
+dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+dl div, .panel { background: var(--panel); border-radius: 10px; padding: 14px; }
+dt { color: var(--muted); font-size: 12px; }
+dd { margin: 0; font-weight: 600; }
+.panel p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 6px; }
+.strip { display: flex; gap: 8px; overflow-x: auto; }
+.pick { flex: 0 0 56px; height: 84px; padding: 0; font-size: 0; color: inherit; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: none; cursor: pointer; }
+.pick.on { border-color: var(--accent); }
+
+dialog { width: min(640px, 94vw); background: #19191e; color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+dialog::backdrop { background: #000b; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.fields label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.full { grid-column: 1 / -1; }
+
+@media (max-width: 760px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fields { grid-template-columns: 1fr; }
+}
+
+/* Hover effects. Each group has its own glow colour (red, green, blue values). */
+.btn, input, select, textarea, .pick { --glow: 185, 140, 255; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.btn.primary { --glow: 240, 185, 90; }
+.danger { --glow: 255, 90, 110; }
+.star { --glow: 255, 210, 70; }
+[data-action="open"] { --glow: 70, 200, 255; }
+[data-action="edit"] { --glow: 80, 230, 160; }
+[data-view] { --glow: 255, 110, 200; }
+nav .btn:nth-child(2) { --glow: 90, 220, 255; }
+nav .btn:nth-child(3) { --glow: 80, 230, 160; }
+nav .btn:nth-child(4) { --glow: 255, 190, 80; }
+nav .btn:nth-child(5) { --glow: 120, 150, 255; }
+nav .btn:nth-child(6) { --glow: 255, 100, 110; }
+nav .btn:nth-child(7) { --glow: 255, 210, 70; }
+
+.btn:hover, .btn:focus-visible, .pick:hover, .pick:focus-visible {
+    border-color: rgb(var(--glow));
+    box-shadow: 0 0 14px rgba(var(--glow), 0.55);
+    transform: translateY(-2px);
+}
+.btn:active { transform: scale(0.96); }
+input:hover, input:focus, select:hover, select:focus, textarea:hover, textarea:focus {
+    border-color: rgb(var(--glow));
+    box-shadow: 0 0 10px rgba(var(--glow), 0.4);
+}
+
+.frame, .big, .row, .panel, dl div { transition: transform 0.25s, box-shadow 0.25s; }
+.card:hover .frame {
+    transform: scale(1.06);
+    box-shadow: 0 0 24px rgba(185, 140, 255, 0.55);
+}
+.big:hover { transform: scale(1.04); box-shadow: 0 0 28px rgba(70, 200, 255, 0.5); }
+.row:hover { transform: translateX(4px); box-shadow: 0 0 16px rgba(70, 200, 255, 0.35); }
+.panel:hover, dl div:hover { box-shadow: 0 0 14px rgba(185, 140, 255, 0.3); }
+.strip { padding: 8px 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+/* Logo: arcade lettering and a controller. */
+.logo { display: inline-flex; align-items: center; gap: 12px; font: 20px/1.6 "Press Start 2P", monospace; cursor: pointer; }
+.word span { display: inline-block; text-shadow: 3px 3px 0 #6b4bd1; }
+.logo:hover .pad { animation: wiggle 0.5s ease-in-out 2; }
+.logo:hover .word span { animation: jump 0.45s ease calc(var(--i) * 0.05s); color: var(--accent); }
+@keyframes wiggle { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+@keyframes jump { 50% { transform: translateY(-9px); } }
+
+/* Details view: covers stacked vertically. */
+.details .strip { flex-direction: column; flex: 0 0 80px; max-height: 640px; overflow-x: hidden; overflow-y: auto; padding: 4px 10px; }
+.details .pick { flex: 0 0 84px; width: 56px; }
+@media (max-width: 760px) {
+    .details .strip { max-height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .logo:hover * { animation: none !important; }
+    .frame::after { display: none; }
+}
+
+/* Showcase: each cover looks like a boxed game standing on a lit shelf. */
+.frame, .big { position: relative; border-radius: 4px 10px 10px 4px; box-shadow: -5px 0 0 #2a2a33, 0 14px 24px #000a; }
+.grid .card { padding-left: 5px; }
+.frame::before, .big::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 10px; z-index: 1; background: linear-gradient(90deg, #0008, #fff4, #0000); pointer-events: none; }
+.frame::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -70%; width: 40%; background: linear-gradient(90deg, #0000, #fff5, #0000); transform: skewX(-18deg); transition: left 0.6s; pointer-events: none; }
+.card:hover .frame::after { left: 140%; }
+.card:hover .frame { transform: perspective(800px) rotateY(-9deg) translateY(-6px) scale(1.05); box-shadow: -8px 0 0 #3a3450, 0 0 28px rgba(185, 140, 255, 0.55); }
+.card h3 { padding-bottom: 10px; border-bottom: 4px solid #3a3450; box-shadow: 0 8px 14px -8px rgba(185, 140, 255, 0.8); }
+
+/* Colourful box art for games without a cover image. */
+.art { font-weight: 700; font-size: 18px; }
+.card:nth-child(4n+1) .art { background: linear-gradient(160deg, #8a2f4a, #1c1c21); }
+.card:nth-child(4n+2) .art { background: linear-gradient(160deg, #27647a, #1c1c21); }
+.card:nth-child(4n+3) .art { background: linear-gradient(160deg, #5a3d99, #1c1c21); }
+.card:nth-child(4n+4) .art { background: linear-gradient(160deg, #8a5a1f, #1c1c21); }

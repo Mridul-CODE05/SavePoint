@@ -619,7 +619,21 @@ function details(g, list) {
     `;
 }
 
+// Background cover wall: uses your own cover images and lights them up in turn.
+let wallCovers = null;
+function renderWall() {
+    const covers = games.map((g) => g.cover).filter(Boolean);
+    if (covers.join() === wallCovers) return;
+    wallCovers = covers.join();
+    $("wall").innerHTML = Array.from({ length: 80 }, (_, i) => {
+        const url = covers[(i * 3) % covers.length];
+        const image = url ? `<img src="${esc(url)}" alt="" onerror="this.remove()">` : "";
+        return `<div style="animation-delay: -${(i * 37) % 90 / 10}s">${image}</div>`;
+    }).join("");
+}
+
 function render() {
+    renderWall();
     const list = visibleGames();
     const count = (s) => games.filter((g) => g.status === s).length;
     $("stats").textContent = `${games.length} in library · ${count("Playing")} playing · ${count("Completed")} completed`;

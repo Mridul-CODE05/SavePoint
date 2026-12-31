@@ -625,11 +625,21 @@ function renderWall() {
     const covers = games.map((g) => g.cover).filter(Boolean);
     if (covers.join() === wallCovers) return;
     wallCovers = covers.join();
-    $("wall").innerHTML = Array.from({ length: 80 }, (_, i) => {
+    $("wall").innerHTML = Array.from({ length: 48 }, (_, i) => {
         const url = covers[(i * 3) % covers.length];
         const image = url ? `<img src="${esc(url)}" alt="" onerror="this.remove()">` : "";
-        return `<div style="animation-delay: -${(i * 37) % 90 / 10}s">${image}</div>`;
+        return `<div>${image}</div>`;
     }).join("");
+}
+
+// Lights one random cover at a time, which is far cheaper than animating them all.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(() => {
+        const tiles = $("wall").children;
+        if (document.hidden || !tiles.length) return;
+        $("wall").querySelector(".lit")?.classList.remove("lit");
+        tiles[Math.floor(Math.random() * tiles.length)].classList.add("lit");
+    }, 1800);
 }
 
 function render() {

@@ -132,10 +132,10 @@ input:hover, input:focus, select:hover, select:focus, textarea:hover, textarea:f
 
 /* Spotlight cover wall behind the library. */
 #wall { position: fixed; inset: 0; z-index: -1; overflow: hidden; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); align-content: start; gap: 14px; padding: 14px; pointer-events: none; }
-#wall div { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 6px; background: linear-gradient(160deg, #5a3d99, #15151a); opacity: 0.3; animation: spotlight 9s ease-in-out infinite; }
+#wall div { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 6px; background: linear-gradient(160deg, #5a3d99, #15151a); opacity: 0.3; transition: opacity 0.8s; }
+#wall div.lit { opacity: 1; }
 #wall div:nth-child(3n) { background: linear-gradient(160deg, #27647a, #15151a); }
 #wall div:nth-child(4n) { background: linear-gradient(160deg, #8a2f4a, #15151a); }
 #wall img { width: 100%; height: 100%; object-fit: cover; }
-#wall::after { content: ""; position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 40%, #13131699, #131316ee); }
-@keyframes spotlight { 15% { opacity: 1; transform: scale(1.08); box-shadow: 0 0 30px #b98cff; } 30% { opacity: 0.3; } }
-@media (prefers-reduced-motion: reduce) { #wall div { animation: none; } }
+#wall::after { content: ""; position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 40%, #131316b3, #13131659); }
+@media (prefers-reduced-motion: reduce) { #wall div { transition: none; } }

@@ -619,31 +619,23 @@ function details(g, list) {
     `;
 }
 
-// Background cover wall: uses your own cover images and lights them up in turn.
-let wallCovers = null;
-function renderWall() {
-    const covers = games.map((g) => g.cover).filter(Boolean);
-    if (covers.join() === wallCovers) return;
-    wallCovers = covers.join();
-    $("wall").innerHTML = Array.from({ length: 48 }, (_, i) => {
-        const url = covers[(i * 3) % covers.length];
-        const image = url ? `<img src="${esc(url)}" alt="" onerror="this.remove()">` : "";
-        return `<div>${image}</div>`;
-    }).join("");
-}
-
-// Lights one random cover at a time, which is far cheaper than animating them all.
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(() => {
-        const tiles = $("wall").children;
-        if (document.hidden || !tiles.length) return;
-        $("wall").querySelector(".lit")?.classList.remove("lit");
-        tiles[Math.floor(Math.random() * tiles.length)].classList.add("lit");
-    }, 1800);
+// Ambient light: a blurred wash of one game's cover, cross-fading between two layers.
+let litId = null;
+let litLayer = 0;
+function light(id) {
+    const game = games.find((g) => g.id === id);
+    const key = game ? `${game.id} ${game.cover || ""}` : "";
+    if (key === litId) return;
+    litId = key;
+    const layers = $("ambient").children;
+    layers[litLayer].classList.remove("on");
+    if (!game) return;
+    litLayer = 1 - litLayer;
+    layers[litLayer].style.backgroundImage = game.cover ? `url(${JSON.stringify(game.cover)})` : "";
+    layers[litLayer].classList.add("on");
 }
 
 function render() {
-    renderWall();
     const list = visibleGames();
     const count = (s) => games.filter((g) => g.status === s).length;
     $("stats").textContent = `${games.length} in library · ${count("Playing")} playing · ${count("Completed")} completed`;
@@ -664,6 +656,7 @@ function render() {
     else if (state.view === "grid") root.innerHTML = list.map(card).join("");
     else if (state.view === "list") root.innerHTML = list.map(row).join("");
     else root.innerHTML = details(list.find((g) => g.id === state.selected) || list[0], list);
+    if (state.view === "details" && list.length) light((list.find((g) => g.id === state.selected) || list[0]).id);
     const strip = root.querySelector(".strip");
     if (strip) strip.scrollTop = scrolled;
 }
@@ -679,6 +672,15 @@ function openForm(g) {
     if (g) fields.forEach((f) => ($(f).value = g[f] ?? ""));
     $("dialog").showModal();
 }
+
+// Hovering, tapping or tabbing to a game lights the page with its cover.
+["pointerover", "focusin", "click"].forEach((type) =>
+    $("library").addEventListener(type, (e) => {
+        const item = e.target.closest(".card, .row, .pick, .big");
+        const id = item?.dataset.id || item?.querySelector("[data-id]")?.dataset.id;
+        if (id) light(id);
+    }),
+);
 
 document.addEventListener("click", (e) => {
     const target = e.target.closest("button");
